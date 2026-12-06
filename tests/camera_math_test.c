@@ -35,6 +35,7 @@ int main(void)
     assert(fabsf(sa_cam_wrap_angle(4.0f) - (4.0f - 6.28318530718f)) < EPSILON);
     assert(sa_cam_wrap_angle(INFINITY) == 0.0f);
     assert(sa_cam_wrap_angle(NAN) == 0.0f);
+    assert(sa_cam_approach_angle(NAN, INFINITY, 0.5f) == 0.0f);
 
     halfway = sa_cam_approach_angles(from, to, 0.5f);
     assert(fabsf(fabsf(halfway.yaw) - 3.14159265359f) < 0.15f);
