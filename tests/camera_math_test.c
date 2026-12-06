@@ -15,6 +15,12 @@ int main(void)
     SaCamAngles to = { -3.0f, 1.0f };
     SaCamAngles halfway;
     SaCamAngles controlled;
+    uint8_t gta3_digest[32] = {
+        0xB8, 0xDF, 0x59, 0xD7, 0x57, 0x0C, 0xC6, 0x0A,
+        0x39, 0x11, 0xAD, 0xE3, 0x38, 0x57, 0x89, 0xCF,
+        0x4C, 0x25, 0x70, 0x46, 0x0D, 0xF7, 0x14, 0xB1,
+        0x47, 0x73, 0x48, 0x9E, 0x0B, 0xFB, 0xA7, 0x44
+    };
     uint8_t pe_image[0x200];
     uint8_t camera_bytes[SA_CAM_GTA3_CAMERA_CAMS
                        + SA_CAM_GTA3_CAM_COUNT * SA_CAM_GTA3_CAM_SIZE];
@@ -45,6 +51,11 @@ int main(void)
         -1.0f, 1.0f);
     assert(fabsf(controlled.yaw) < EPSILON);
     assert(fabsf(controlled.pitch) < EPSILON);
+
+    assert(sa_cam_gta3_validate_sha256(gta3_digest));
+    gta3_digest[0] ^= 1;
+    assert(!sa_cam_gta3_validate_sha256(gta3_digest));
+    gta3_digest[0] ^= 1;
 
     memset(pe_image, 0, sizeof(pe_image));
     pe_image[0] = 'M'; pe_image[1] = 'Z';
