@@ -15,7 +15,11 @@ float sa_cam_wrap_angle(float angle)
 
 float sa_cam_approach_angle(float current, float target, float factor)
 {
-    const float delta = sa_cam_wrap_angle(target - current);
+    float delta;
+    if (!isfinite(current)) current = 0.0f;
+    if (!isfinite(target)) target = current;
+    if (!isfinite(factor)) factor = 0.0f;
+    delta = sa_cam_wrap_angle(target - current);
     if (factor < 0.0f) factor = 0.0f;
     if (factor > 1.0f) factor = 1.0f;
     return sa_cam_wrap_angle(current + delta * factor);
