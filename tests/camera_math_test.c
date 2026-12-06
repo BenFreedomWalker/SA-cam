@@ -14,6 +14,7 @@ int main(void)
     SaCamAngles from = { 3.0f, 0.0f };
     SaCamAngles to = { -3.0f, 1.0f };
     SaCamAngles halfway;
+    SaCamAngles controlled;
     uint8_t pe_image[0x200];
     uint8_t camera_bytes[SA_CAM_GTA3_CAMERA_CAMS
                        + SA_CAM_GTA3_CAM_COUNT * SA_CAM_GTA3_CAM_SIZE];
@@ -30,6 +31,20 @@ int main(void)
     halfway = sa_cam_approach_angles(from, to, 0.5f);
     assert(fabsf(fabsf(halfway.yaw) - 3.14159265359f) < 0.15f);
     assert(fabsf(halfway.pitch - 0.5f) < EPSILON);
+    controlled = sa_cam_apply_mouse_delta(
+        (SaCamAngles){ 3.0f, 0.0f }, 1.0f, 0.5f, 0.5f, 1.0f,
+        -0.75f, 0.75f);
+    assert(fabsf(controlled.yaw - sa_cam_wrap_angle(3.5f)) < EPSILON);
+    assert(fabsf(controlled.pitch - 0.25f) < EPSILON);
+    controlled = sa_cam_apply_mouse_delta(
+        (SaCamAngles){ 0.0f, 0.7f }, 0.0f, 1.0f, 1.0f, 1.0f,
+        -0.75f, 0.75f);
+    assert(fabsf(controlled.pitch - 0.75f) < EPSILON);
+    controlled = sa_cam_apply_mouse_delta(
+        (SaCamAngles){ 0.0f, 0.0f }, 1.0f, 1.0f, 1.0f, 0.0f,
+        -1.0f, 1.0f);
+    assert(fabsf(controlled.yaw) < EPSILON);
+    assert(fabsf(controlled.pitch) < EPSILON);
 
     memset(pe_image, 0, sizeof(pe_image));
     pe_image[0] = 'M'; pe_image[1] = 'Z';
