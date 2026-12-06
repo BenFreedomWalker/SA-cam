@@ -67,6 +67,10 @@ typedef struct SaCamGta3CamView {
     const uint8_t *bytes;
 } SaCamGta3CamView;
 
+typedef struct SaCamGta3MutableCamView {
+    uint8_t *bytes;
+} SaCamGta3MutableCamView;
+
 typedef struct SaCamGta3Vector {
     float x;
     float y;
@@ -118,6 +122,46 @@ sa_cam_gta3_cam_mode(SaCamGta3CamView cam)
     return mode;
 }
 
+static inline float sa_cam_gta3_cam_vertical_angle(SaCamGta3CamView cam)
+{
+    return sa_cam_gta3_read_float(cam.bytes, SA_CAM_GTA3_CAM_VERTICAL_ANGLE);
+}
+
+static inline float sa_cam_gta3_cam_horizontal_angle(SaCamGta3CamView cam)
+{
+    return sa_cam_gta3_read_float(cam.bytes, SA_CAM_GTA3_CAM_HORIZONTAL_ANGLE);
+}
+
+static inline float sa_cam_gta3_cam_distance(SaCamGta3CamView cam)
+{
+    return sa_cam_gta3_read_float(cam.bytes, SA_CAM_GTA3_CAM_DISTANCE);
+}
+
+static inline void sa_cam_gta3_write_float(SaCamGta3MutableCamView cam,
+                                            size_t offset, float value)
+{
+    if (cam.bytes)
+        memcpy(cam.bytes + offset, &value, sizeof(value));
+}
+
+static inline void sa_cam_gta3_set_vertical_angle(SaCamGta3MutableCamView cam,
+                                                   float value)
+{
+    sa_cam_gta3_write_float(cam, SA_CAM_GTA3_CAM_VERTICAL_ANGLE, value);
+}
+
+static inline void sa_cam_gta3_set_horizontal_angle(SaCamGta3MutableCamView cam,
+                                                     float value)
+{
+    sa_cam_gta3_write_float(cam, SA_CAM_GTA3_CAM_HORIZONTAL_ANGLE, value);
+}
+
+static inline void sa_cam_gta3_set_distance(SaCamGta3MutableCamView cam,
+                                             float value)
+{
+    sa_cam_gta3_write_float(cam, SA_CAM_GTA3_CAM_DISTANCE, value);
+}
+
 /* Only ordinary follow modes are eligible for the SA-style controller. */
 static inline int sa_cam_gta3_is_follow_mode(uint16_t mode)
 {
@@ -128,12 +172,20 @@ static inline int sa_cam_gta3_is_follow_mode(uint16_t mode)
 
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
 _Static_assert(SA_CAM_GTA3_CAM_MODE == 0x0C, "CCam mode offset changed");
-_Static_assert(SA_CAM_GTA3_CAM_VERTICAL_ANGLE == 0xA8, "CCam alpha offset changed");
-_Static_assert(SA_CAM_GTA3_CAM_HORIZONTAL_ANGLE == 0xB8, "CCam beta offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_TIME_ELAPSED == 0x94, "CCam elapsed-time offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_TRUE_BETA == 0x9C, "CCam true-beta offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_TRUE_ALPHA == 0xA0, "CCam true-alpha offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_VERTICAL_ANGLE == 0xA8, "CCam vertical-angle offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_HORIZONTAL_ANGLE == 0xB8, "CCam horizontal-angle offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_DISTANCE == 0xC0, "CCam distance offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_FRONT == 0x140, "CCam front offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_SOURCE == 0x14C, "CCam source offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_UP == 0x164, "CCam up offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_TARGET_ENTITY == 0x188, "CCam target offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_IDEAL_ALPHA == 0x190, "CCam ideal-alpha offset changed");
+_Static_assert(SA_CAM_GTA3_CAM_SIZE == 0x1A4, "CCam size changed");
+_Static_assert(SA_CAM_GTA3_CAMERA_CAMS == 0x1A4, "CCamera camera-array offset changed");
+_Static_assert(SA_CAM_GTA3_CAMERA_ACTIVE_CAM == 0x76, "CCamera active-index offset changed");
 #endif
 
 #endif
