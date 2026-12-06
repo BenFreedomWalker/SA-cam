@@ -19,6 +19,7 @@ int main(void)
                        + SA_CAM_GTA3_CAM_COUNT * SA_CAM_GTA3_CAM_SIZE];
     SaCamGta3CameraView camera = { camera_bytes };
     SaCamGta3CamView active;
+    SaCamGta3MutableCamView mutable_active;
     uint16_t mode = SA_CAM_GTA3_MODE_FOLLOW_PED;
     SaCamGta3Vector front = { 0.0f, 1.0f, 0.0f };
 
@@ -61,6 +62,13 @@ int main(void)
     assert(active.bytes == camera_bytes + SA_CAM_GTA3_CAMERA_CAMS
                           + 2 * SA_CAM_GTA3_CAM_SIZE);
     assert(sa_cam_gta3_cam_mode(active) == SA_CAM_GTA3_MODE_FOLLOW_PED);
+    mutable_active.bytes = (uint8_t *)active.bytes;
+    sa_cam_gta3_set_vertical_angle(mutable_active, 0.25f);
+    sa_cam_gta3_set_horizontal_angle(mutable_active, -1.5f);
+    sa_cam_gta3_set_distance(mutable_active, 4.0f);
+    assert(fabsf(sa_cam_gta3_cam_vertical_angle(active) - 0.25f) < EPSILON);
+    assert(fabsf(sa_cam_gta3_cam_horizontal_angle(active) + 1.5f) < EPSILON);
+    assert(fabsf(sa_cam_gta3_cam_distance(active) - 4.0f) < EPSILON);
     assert(sa_cam_gta3_is_follow_mode(sa_cam_gta3_cam_mode(active)));
     assert(sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_BEHIND_CAR));
     assert(!sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_AIMING));
