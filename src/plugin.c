@@ -70,10 +70,10 @@ static DWORD WINAPI plugin_startup(LPVOID unused)
                 config.enabled, config.mouse_sensitivity,
                 config.follow_smoothing, config.camera_distance);
 #if defined(GAME_GTA3)
-        fprintf(log, "GTA III executable fingerprint: %s\\n",
+        fprintf(log, "GTA III executable fingerprint: %s\n",
                 supported_executable ? "matched" : "UNSUPPORTED - hooks disabled");
 #endif
-        fprintf(log, "Camera game hooks are not installed in this development build.\\n");
+        fprintf(log, "Camera game hooks are not installed in this development build.\n");
         fclose(log);
     }
     return 0;
