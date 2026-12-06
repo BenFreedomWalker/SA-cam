@@ -77,6 +77,18 @@ int main(void)
     pe_image[0x88] ^= 1;
     assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
     pe_image[0x88] ^= 1;
+    pe_image[0x84] ^= 1;
+    assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    pe_image[0x84] ^= 1;
+    pe_image[0xA8] ^= 1;
+    assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    pe_image[0xA8] ^= 1;
+    pe_image[0xB6] ^= 1;
+    assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    pe_image[0xB6] ^= 1;
+    pe_image[0xD2] ^= 1;
+    assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    pe_image[0xD2] ^= 1;
 
     memset(camera_bytes, 0, sizeof(camera_bytes));
     camera_bytes[SA_CAM_GTA3_CAMERA_ACTIVE_CAM] = 2;
