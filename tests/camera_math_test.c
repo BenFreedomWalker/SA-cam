@@ -38,6 +38,11 @@ int main(void)
     assert(active.bytes == camera_bytes + SA_CAM_GTA3_CAMERA_CAMS
                           + 2 * SA_CAM_GTA3_CAM_SIZE);
     assert(sa_cam_gta3_cam_mode(active) == SA_CAM_GTA3_MODE_FOLLOW_PED);
+    assert(sa_cam_gta3_is_follow_mode(sa_cam_gta3_cam_mode(active)));
+    assert(sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_BEHIND_CAR));
+    assert(!sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_AIMING));
+    assert(!sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_SNIPER));
+    assert(!sa_cam_gta3_is_follow_mode(SA_CAM_GTA3_MODE_FIXED));
     memcpy(camera_bytes + SA_CAM_GTA3_CAMERA_CAMS + 2 * SA_CAM_GTA3_CAM_SIZE + SA_CAM_GTA3_CAM_FRONT, &front, sizeof(front));
     {
         SaCamGta3Vector read_front = sa_cam_gta3_read_vector(active.bytes, SA_CAM_GTA3_CAM_FRONT);
