@@ -17,7 +17,8 @@ int main(void)
                        + SA_CAM_GTA3_CAM_COUNT * SA_CAM_GTA3_CAM_SIZE];
     SaCamGta3CameraView camera = { camera_bytes };
     SaCamGta3CamView active;
-    uint16_t mode = 4;
+    uint16_t mode = SA_CAM_GTA3_MODE_FOLLOW_PED;
+    SaCamGta3Vector front = { 0.0f, 1.0f, 0.0f };
 
     assert(fabsf(sa_cam_approach(0.0f, 10.0f, 0.5f) - 5.0f) < EPSILON);
     assert(fabsf(sa_cam_approach(0.0f, 10.0f, 2.0f) - 10.0f) < EPSILON);
@@ -36,7 +37,14 @@ int main(void)
     active = sa_cam_gta3_active_cam(camera);
     assert(active.bytes == camera_bytes + SA_CAM_GTA3_CAMERA_CAMS
                           + 2 * SA_CAM_GTA3_CAM_SIZE);
-    assert(sa_cam_gta3_cam_mode(active) == 4);
+    assert(sa_cam_gta3_cam_mode(active) == SA_CAM_GTA3_MODE_FOLLOW_PED);
+    memcpy(camera_bytes + SA_CAM_GTA3_CAMERA_CAMS + 2 * SA_CAM_GTA3_CAM_SIZE + SA_CAM_GTA3_CAM_FRONT, &front, sizeof(front));
+    {
+        SaCamGta3Vector read_front = sa_cam_gta3_read_vector(active.bytes, SA_CAM_GTA3_CAM_FRONT);
+        assert(fabsf(read_front.x) < EPSILON);
+        assert(fabsf(read_front.y - 1.0f) < EPSILON);
+        assert(fabsf(read_front.z) < EPSILON);
+    }
 
     camera_bytes[SA_CAM_GTA3_CAMERA_ACTIVE_CAM] = SA_CAM_GTA3_CAM_COUNT;
     assert(sa_cam_gta3_active_cam(camera).bytes == NULL);
