@@ -24,7 +24,7 @@ vicecity: $(BUILD)/ViceCityCam.asi
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/GTA3Cam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h src/game/gta3_exe.h | $(BUILD)
+$(BUILD)/GTA3Cam.asi: $(PLUGIN) $(COMMON) $(GTA3_ONLY) src/common/camera_math.h src/common/config.h src/game/gta3_exe.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DGAME_GTA3=1 $(PLUGIN) $(COMMON) $(GTA3_ONLY) $(LDFLAGS) -o $@ $(LDLIBS) $(GTA3_LIBS)
 
 $(BUILD)/ViceCityCam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h | $(BUILD)
