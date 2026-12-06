@@ -30,6 +30,7 @@ int sa_cam_gta3_validate_pe(const uint8_t *image, size_t mapped_size)
     const uint8_t *nt;
     const uint8_t *optional;
     uint16_t optional_size;
+    size_t optional_offset;
 
     if (!image || mapped_size < 0x40u)
         return 0;
@@ -47,12 +48,14 @@ int sa_cam_gta3_validate_pe(const uint8_t *image, size_t mapped_size)
         || read_u32(nt + PE_TIMESTAMP_OFF) != SA_CAM_GTA3_PE_TIMESTAMP)
         return 0;
 
+    optional_offset = (size_t)nt_offset + PE_OPTIONAL_OFF;
+    if (optional_offset > mapped_size)
+        return 0;
     optional_size = read_u16(nt + PE_OPTIONAL_SIZE_OFF);
-    if (optional_size < 60u
-        || (size_t)nt_offset + PE_OPTIONAL_OFF + optional_size > mapped_size)
+    if (optional_size < 60u || (size_t)optional_size > mapped_size - optional_offset)
         return 0;
 
-    optional = nt + PE_OPTIONAL_OFF;
+    optional = image + optional_offset;
     return read_u16(optional) == PE_OPTIONAL_PE32
         && read_u32(optional + PE_ENTRY_RVA_OFF) == SA_CAM_GTA3_PE_ENTRY_RVA
         && read_u32(optional + PE_IMAGE_BASE_OFF) == UINT32_C(0x00400000)
