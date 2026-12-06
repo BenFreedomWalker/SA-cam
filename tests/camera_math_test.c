@@ -33,6 +33,8 @@ int main(void)
     assert(fabsf(sa_cam_approach(0.0f, 10.0f, 0.5f) - 5.0f) < EPSILON);
     assert(fabsf(sa_cam_approach(0.0f, 10.0f, 2.0f) - 10.0f) < EPSILON);
     assert(fabsf(sa_cam_wrap_angle(4.0f) - (4.0f - 6.28318530718f)) < EPSILON);
+    assert(sa_cam_wrap_angle(INFINITY) == 0.0f);
+    assert(sa_cam_wrap_angle(NAN) == 0.0f);
 
     halfway = sa_cam_approach_angles(from, to, 0.5f);
     assert(fabsf(fabsf(halfway.yaw) - 3.14159265359f) < 0.15f);
@@ -48,6 +50,11 @@ int main(void)
     assert(fabsf(controlled.pitch - 0.75f) < EPSILON);
     controlled = sa_cam_apply_mouse_delta(
         (SaCamAngles){ 0.0f, 0.0f }, 1.0f, 1.0f, 1.0f, 0.0f,
+        -1.0f, 1.0f);
+    assert(fabsf(controlled.yaw) < EPSILON);
+    assert(fabsf(controlled.pitch) < EPSILON);
+    controlled = sa_cam_apply_mouse_delta(
+        (SaCamAngles){ NAN, INFINITY }, NAN, INFINITY, NAN, NAN,
         -1.0f, 1.0f);
     assert(fabsf(controlled.yaw) < EPSILON);
     assert(fabsf(controlled.pitch) < EPSILON);
