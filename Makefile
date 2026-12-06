@@ -25,7 +25,7 @@ $(BUILD):
 $(BUILD)/GTA3Cam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h src/game/gta3_exe.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DGAME_GTA3=1 $(PLUGIN) $(COMMON) $(LDFLAGS) -o $@ $(LDLIBS)
 
-$(BUILD)/ViceCityCam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h | $(BUILD)
+$(BUILD)/ViceCityCam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h src/game/gta3_exe.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DGAME_VICECITY=1 $(PLUGIN) $(COMMON) $(LDFLAGS) -o $@ $(LDLIBS)
 
 check-toolchain:
