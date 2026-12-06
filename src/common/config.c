@@ -1,6 +1,7 @@
 #include "common/config.h"
 
 #include <stdlib.h>
+#include <math.h>
 #include <windows.h>
 
 static float read_float(const char *path, const char *key, float fallback)
@@ -14,7 +15,7 @@ static float read_float(const char *path, const char *key, float fallback)
         return fallback;
 
     parsed = strtof(value, &end);
-    if (end == value || *end != '\0')
+    if (end == value || *end != '\0' || !isfinite(parsed))
         return fallback;
     return parsed;
 }
