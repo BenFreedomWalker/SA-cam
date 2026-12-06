@@ -33,7 +33,7 @@ check-toolchain:
 	@$(CC) -dumpmachine
 
 test: | $(BUILD)
-	$(HOSTCC) -std=c11 -Wall -Wextra -Wpedantic -Isrc tests/camera_math_test.c src/common/camera_math.c -lm -o $(BUILD)/camera_math_test
+	$(HOSTCC) -std=c11 -Wall -Wextra -Wpedantic -Isrc tests/camera_math_test.c src/common/camera_math.c src/game/gta3_exe.c -lm -o $(BUILD)/camera_math_test
 	$(BUILD)/camera_math_test
 
 clean:
