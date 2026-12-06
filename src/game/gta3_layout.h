@@ -11,6 +11,7 @@
  */
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #define SA_CAM_GTA3_IMAGE_BASE          UINT32_C(0x00400000)
 #define SA_CAM_GTA3_THE_CAMERA          UINT32_C(0x006FACF8)
@@ -30,6 +31,13 @@
 #define SA_CAM_GTA3_CAM_TARGET_ENTITY   UINT32_C(0x00000188)
 
 #define SA_CAM_GTA3_CAM_COUNT 3
+
+/* Values from GTA III eCamMode. */
+enum SaCamGta3Mode {
+    SA_CAM_GTA3_MODE_BEHIND_CAR = 3,
+    SA_CAM_GTA3_MODE_FOLLOW_PED = 4,
+    SA_CAM_GTA3_MODE_FOLLOW_PED_WITH_BIND = 20
+};
 
 typedef struct SaCamGta3CameraView {
     const uint8_t *bytes;
@@ -66,7 +74,7 @@ sa_cam_gta3_cam_mode(SaCamGta3CamView cam)
 {
     uint16_t mode = 0;
     if (cam.bytes)
-        __builtin_memcpy(&mode, cam.bytes + SA_CAM_GTA3_CAM_MODE, sizeof(mode));
+        memcpy(&mode, cam.bytes + SA_CAM_GTA3_CAM_MODE, sizeof(mode));
     return mode;
 }
 
