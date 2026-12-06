@@ -1,0 +1,31 @@
+name: Build ASI plugins
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW32
+          update: true
+          install: >-
+            make
+            mingw-w64-i686-gcc
+      - name: Build GTA III and Vice City plugins
+        run: make all
+      - name: Run camera math tests
+        run: make test HOSTCC=gcc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sa-cam-asi
+          path: build/*.asi
+          if-no-files-found: error
