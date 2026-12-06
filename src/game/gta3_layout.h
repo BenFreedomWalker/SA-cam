@@ -216,6 +216,7 @@ _Static_assert(SA_CAM_GTA3_CAM_IDEAL_ALPHA == 0x190, "CCam ideal-alpha offset ch
 _Static_assert(SA_CAM_GTA3_CAM_SIZE == 0x1A4, "CCam size changed");
 _Static_assert(SA_CAM_GTA3_CAMERA_CAMS == 0x1A4, "CCamera camera-array offset changed");
 _Static_assert(SA_CAM_GTA3_CAMERA_ACTIVE_CAM == 0x76, "CCamera active-index offset changed");
+_Static_assert(SA_CAM_GTA3_CAMERA_SIZE == 0xE9D8, "CCamera size changed");
 #endif
 
 #endif
