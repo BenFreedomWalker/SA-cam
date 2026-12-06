@@ -118,6 +118,14 @@ sa_cam_gta3_cam_mode(SaCamGta3CamView cam)
     return mode;
 }
 
+/* Only ordinary follow modes are eligible for the SA-style controller. */
+static inline int sa_cam_gta3_is_follow_mode(uint16_t mode)
+{
+    return mode == SA_CAM_GTA3_MODE_FOLLOW_PED
+        || mode == SA_CAM_GTA3_MODE_FOLLOW_PED_WITH_BIND
+        || mode == SA_CAM_GTA3_MODE_BEHIND_CAR;
+}
+
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
 _Static_assert(SA_CAM_GTA3_CAM_MODE == 0x0C, "CCam mode offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_VERTICAL_ANGLE == 0xA8, "CCam alpha offset changed");
