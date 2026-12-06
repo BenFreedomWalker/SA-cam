@@ -7,6 +7,7 @@
 
 float sa_cam_wrap_angle(float angle)
 {
+    if (!isfinite(angle)) return 0.0f;
     while (angle > SA_CAM_PI) angle -= SA_CAM_TAU;
     while (angle < -SA_CAM_PI) angle += SA_CAM_TAU;
     return angle;
@@ -22,6 +23,9 @@ float sa_cam_approach_angle(float current, float target, float factor)
 
 float sa_cam_approach(float current, float target, float factor)
 {
+    if (!isfinite(current)) current = 0.0f;
+    if (!isfinite(target)) target = current;
+    if (!isfinite(factor)) factor = 0.0f;
     if (factor < 0.0f) factor = 0.0f;
     if (factor > 1.0f) factor = 1.0f;
     return current + (target - current) * factor;
@@ -42,6 +46,16 @@ SaCamAngles sa_cam_apply_mouse_delta(SaCamAngles current, float delta_x,
 {
     SaCamAngles target;
 
+    if (!isfinite(current.yaw)) current.yaw = 0.0f;
+    if (!isfinite(current.pitch)) current.pitch = 0.0f;
+    if (!isfinite(delta_x)) delta_x = 0.0f;
+    if (!isfinite(delta_y)) delta_y = 0.0f;
+    if (!isfinite(min_pitch) || !isfinite(max_pitch)) {
+        min_pitch = -1.57079632679f;
+        max_pitch = 1.57079632679f;
+    }
+    if (!isfinite(sensitivity)) sensitivity = 0.0f;
+    if (!isfinite(smoothing)) smoothing = 0.0f;
     if (sensitivity < 0.0f) sensitivity = 0.0f;
     if (smoothing < 0.0f) smoothing = 0.0f;
     if (smoothing > 1.0f) smoothing = 1.0f;
