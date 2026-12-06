@@ -1,0 +1,31 @@
+
+gta3.exe:     file format pei-i386
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         001e2238  00401000  00401000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 _rwcseg       0000037d  005e4000  005e4000  001e4000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rdata        000024c2  005e5000  005e5000  001e5000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .exc          000001b4  005e8000  005e8000  001e8000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .rsrc         00000b1a  005e9000  005e9000  001e9000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  5 .data         00031de8  005ea000  005ea000  001ea000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .CRT          00000124  0061c000  0061c000  0021c000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  7 .idata        00001541  0061d000  0061d000  0021d000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  8 .tls          00000010  0061f000  0061f000  0021f000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 _rwdseg       00000008  00620000  00620000  00220000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+ 10 .bss          0033bdd5  00621000  00621000  00000000  2**2
+                  ALLOC
+ 11 .edata        0000050e  0095d000  0095d000  00221000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 12 .reloc        0002307c  0095e000  0095e000  00222000  2**2
+                  CONTENTS, LOAD, READONLY, DATA
