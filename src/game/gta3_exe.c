@@ -61,3 +61,21 @@ int sa_cam_gta3_validate_pe(const uint8_t *image, size_t mapped_size)
         && read_u32(optional + PE_IMAGE_BASE_OFF) == UINT32_C(0x00400000)
         && read_u32(optional + PE_IMAGE_SIZE_OFF) == SA_CAM_GTA3_PE_IMAGE_SIZE;
 }
+
+int sa_cam_gta3_validate_sha256(const uint8_t digest[32])
+{
+    static const uint8_t expected[32] = {
+        0xB8, 0xDF, 0x59, 0xD7, 0x57, 0x0C, 0xC6, 0x0A,
+        0x39, 0x1A, 0xD1, 0x1A, 0x33, 0x87, 0x89, 0xCF,
+        0x4C, 0x25, 0x70, 0x46, 0x0D, 0xF7, 0x14, 0xB1,
+        0x47, 0x73, 0x4E, 0x09, 0xE0, 0xBF, 0xA7, 0x44
+    };
+    unsigned int i;
+    uint8_t difference = 0;
+
+    if (!digest)
+        return 0;
+    for (i = 0; i < sizeof(expected); ++i)
+        difference |= (uint8_t)(digest[i] ^ expected[i]);
+    return difference == 0;
+}
