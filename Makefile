@@ -9,7 +9,7 @@ LDFLAGS  += -shared -static-libgcc -Wl,--kill-at
 LDLIBS   += -luser32 -lkernel32
 
 BUILD := build
-COMMON := src/common/camera_math.c src/common/config.c
+COMMON := src/common/camera_math.c src/common/config.c src/game/gta3_exe.c
 PLUGIN := src/plugin.c
 
 .PHONY: all gta3 vicecity clean test check-toolchain
@@ -22,7 +22,7 @@ vicecity: $(BUILD)/ViceCityCam.asi
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/GTA3Cam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h | $(BUILD)
+$(BUILD)/GTA3Cam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h src/game/gta3_exe.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DGAME_GTA3=1 $(PLUGIN) $(COMMON) $(LDFLAGS) -o $@ $(LDLIBS)
 
 $(BUILD)/ViceCityCam.asi: $(PLUGIN) $(COMMON) src/common/camera_math.h src/common/config.h | $(BUILD)
