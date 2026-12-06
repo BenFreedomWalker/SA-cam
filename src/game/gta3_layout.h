@@ -118,8 +118,6 @@ sa_cam_gta3_cam_mode(SaCamGta3CamView cam)
     return mode;
 }
 
-#endif
-
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
 _Static_assert(SA_CAM_GTA3_CAM_MODE == 0x0C, "CCam mode offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_VERTICAL_ANGLE == 0xA8, "CCam alpha offset changed");
@@ -128,4 +126,6 @@ _Static_assert(SA_CAM_GTA3_CAM_FRONT == 0x140, "CCam front offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_SOURCE == 0x14C, "CCam source offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_UP == 0x164, "CCam up offset changed");
 _Static_assert(SA_CAM_GTA3_CAM_TARGET_ENTITY == 0x188, "CCam target offset changed");
+#endif
+
 #endif
