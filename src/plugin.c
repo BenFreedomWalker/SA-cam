@@ -49,8 +49,8 @@ static DWORD WINAPI plugin_startup(LPVOID unused)
     char log_path[MAX_PATH];
     FILE *log;
     SaCamConfig config;
-    int supported_executable = 1;
 #if defined(GAME_GTA3)
+    int supported_executable;
     HMODULE executable = GetModuleHandleA(NULL);
     supported_executable = executable != NULL
         && sa_cam_gta3_validate_pe((const uint8_t *)executable, 0x1000u);
@@ -69,7 +69,11 @@ static DWORD WINAPI plugin_startup(LPVOID unused)
         fprintf(log, "Configuration: enabled=%d sensitivity=%.2f smoothing=%.2f distance=%.2f\n",
                 config.enabled, config.mouse_sensitivity,
                 config.follow_smoothing, config.camera_distance);
-        fprintf(log, "Camera game hooks are not installed in this development build.\n");
+#if defined(GAME_GTA3)
+        fprintf(log, "GTA III executable fingerprint: %s\\n",
+                supported_executable ? "matched" : "UNSUPPORTED - hooks disabled");
+#endif
+        fprintf(log, "Camera game hooks are not installed in this development build.\\n");
         fclose(log);
     }
     return 0;
