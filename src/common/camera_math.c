@@ -34,3 +34,27 @@ SaCamAngles sa_cam_approach_angles(SaCamAngles current, SaCamAngles target, floa
     result.pitch = sa_cam_approach(current.pitch, target.pitch, factor);
     return result;
 }
+
+SaCamAngles sa_cam_apply_mouse_delta(SaCamAngles current, float delta_x,
+                                     float delta_y, float sensitivity,
+                                     float smoothing, float min_pitch,
+                                     float max_pitch)
+{
+    SaCamAngles target;
+
+    if (sensitivity < 0.0f) sensitivity = 0.0f;
+    if (smoothing < 0.0f) smoothing = 0.0f;
+    if (smoothing > 1.0f) smoothing = 1.0f;
+    if (min_pitch > max_pitch) {
+        const float swap = min_pitch;
+        min_pitch = max_pitch;
+        max_pitch = swap;
+    }
+
+    target.yaw = sa_cam_wrap_angle(current.yaw + delta_x * sensitivity);
+    target.pitch = current.pitch + delta_y * sensitivity;
+    if (target.pitch < min_pitch) target.pitch = min_pitch;
+    if (target.pitch > max_pitch) target.pitch = max_pitch;
+
+    return sa_cam_approach_angles(current, target, smoothing);
+}
