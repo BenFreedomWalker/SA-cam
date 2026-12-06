@@ -4,6 +4,9 @@
 #include <string.h>
 
 #include "common/config.h"
+#if defined(GAME_GTA3)
+#include "game/gta3_exe.h"
+#endif
 
 #if defined(GAME_GTA3)
 #define PLUGIN_NAME "GTA3Cam"
@@ -46,6 +49,12 @@ static DWORD WINAPI plugin_startup(LPVOID unused)
     char log_path[MAX_PATH];
     FILE *log;
     SaCamConfig config;
+    int supported_executable = 1;
+#if defined(GAME_GTA3)
+    HMODULE executable = GetModuleHandleA(NULL);
+    supported_executable = executable != NULL
+        && sa_cam_gta3_validate_pe((const uint8_t *)executable, 0x1000u);
+#endif
 
     (void)unused;
     make_sidecar_path(ini_path, sizeof(ini_path), ".ini");
