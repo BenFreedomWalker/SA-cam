@@ -1,0 +1,5 @@
+[Camera]
+Enabled=1
+MouseSensitivity=1.0
+FollowSmoothing=0.18
+CameraDistance=3.0
