@@ -105,6 +105,7 @@ static DWORD WINAPI plugin_startup(LPVOID unused)
     int supported_executable;
     HMODULE executable = GetModuleHandleA(NULL);
     supported_executable = executable != NULL
+        && (uintptr_t)executable == UINT32_C(0x00400000)
         && sa_cam_gta3_validate_pe((const uint8_t *)executable, 0x1000u)
         && validate_running_gta3_executable();
 #endif
