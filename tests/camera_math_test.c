@@ -1,5 +1,6 @@
 #include "common/camera_math.h"
 #include "game/gta3_layout.h"
+#include "game/gta3_exe.h"
 
 #include <assert.h>
 #include <math.h>
@@ -13,6 +14,7 @@ int main(void)
     SaCamAngles from = { 3.0f, 0.0f };
     SaCamAngles to = { -3.0f, 1.0f };
     SaCamAngles halfway;
+    uint8_t pe_image[0x200];
     uint8_t camera_bytes[SA_CAM_GTA3_CAMERA_CAMS
                        + SA_CAM_GTA3_CAM_COUNT * SA_CAM_GTA3_CAM_SIZE];
     SaCamGta3CameraView camera = { camera_bytes };
@@ -27,6 +29,27 @@ int main(void)
     halfway = sa_cam_approach_angles(from, to, 0.5f);
     assert(fabsf(fabsf(halfway.yaw) - 3.14159265359f) < 0.15f);
     assert(fabsf(halfway.pitch - 0.5f) < EPSILON);
+
+    memset(pe_image, 0, sizeof(pe_image));
+    pe_image[0] = 'M'; pe_image[1] = 'Z';
+    pe_image[0x3C] = 0x80;
+    pe_image[0x80] = 'P'; pe_image[0x81] = 'E';
+    pe_image[0x84] = 0x4C; pe_image[0x85] = 0x01;
+    pe_image[0x88] = 0x14; pe_image[0x89] = 0xCE;
+    pe_image[0x8A] = 0xCE; pe_image[0x8B] = 0x3C;
+    pe_image[0x94] = 0xE0; pe_image[0x95] = 0x00;
+    pe_image[0x98] = 0x0B; pe_image[0x99] = 0x01;
+    pe_image[0xA8] = 0x70; pe_image[0xA9] = 0x1E;
+    pe_image[0xAA] = 0x1C;
+    pe_image[0xB4] = 0x00; pe_image[0xB5] = 0x00;
+    pe_image[0xB6] = 0x40; pe_image[0xB7] = 0x00;
+    pe_image[0xD0] = 0x00; pe_image[0xD1] = 0x20;
+    pe_image[0xD2] = 0x58; pe_image[0xD3] = 0x00;
+    assert(sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    assert(!sa_cam_gta3_validate_pe(pe_image, 0x90));
+    pe_image[0x88] ^= 1;
+    assert(!sa_cam_gta3_validate_pe(pe_image, sizeof(pe_image)));
+    pe_image[0x88] ^= 1;
 
     memset(camera_bytes, 0, sizeof(camera_bytes));
     camera_bytes[SA_CAM_GTA3_CAMERA_ACTIVE_CAM] = 2;
